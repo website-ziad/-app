@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08080a">
+<title>استوديو زياد</title>
+<link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#08080a;--c:rgba(255,248,230,.045);--l:rgba(212,175,55,.22);--tx:#f6f1e4;--mu:#a39a84;--g:linear-gradient(135deg,#F6E7B4 0%,#D9B45A 45%,#A67C2E 100%);--g2:linear-gradient(135deg,#F6E7B4,#D4AF37 60%,#B8892F)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:radial-gradient(900px 520px at 85% -10%,#d4af3733,transparent),radial-gradient(700px 500px at 0% 105%,#1b2a4a66,transparent),var(--bg);color:var(--tx);font-family:Cairo,Tahoma,sans-serif;overflow:hidden}
+button,textarea{font:inherit;color:inherit}
+#app{height:100%;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+main{flex:1;position:relative;overflow:hidden}
+.pg{position:absolute;inset:0;overflow-y:auto;padding:18px 16px 24px;display:none;-webkit-overflow-scrolling:touch}
+.pg.on{display:block}
+.logo{font-weight:900;font-size:15px;color:var(--mu);margin-bottom:18px;display:flex;align-items:center;gap:8px}
+.logo b{width:26px;height:26px;border-radius:8px;background:var(--g);display:grid;place-items:center;color:#1a1305;font-size:14px}
+h1{font-size:clamp(26px,7vw,36px);font-weight:900;line-height:1.35;margin-bottom:6px}
+h1 span{background:var(--g2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mu);margin-bottom:16px;font-size:14px}
+.box{background:var(--c);border:1px solid var(--l);border-radius:20px;padding:12px;backdrop-filter:blur(12px)}
+textarea{width:100%;background:none;border:0;outline:0;resize:none;min-height:96px;font-size:16px;line-height:1.7}
+textarea::placeholder{color:var(--mu)}
+.btn{background:var(--g);border:0;border-radius:18px;padding:16px 28px;min-height:56px;font-size:18px;font-weight:900;color:#1a1305;cursor:pointer;box-shadow:0 8px 26px #d4af3744,inset 0 1px 0 #fff6}
+.btn.g{background:var(--c);border:1px solid var(--l);box-shadow:none;color:var(--tx)}
+.btn:disabled{opacity:.5}
+.bx{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chips button{background:var(--c);border:1px solid var(--l);border-radius:22px;padding:12px 20px;font-size:15px;font-weight:700;cursor:pointer}
+.hide{display:none!important}
+.pct{font-size:56px;font-weight:900;text-align:center;background:var(--g2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bar{height:12px;background:var(--c);border-radius:8px;overflow:hidden;margin:8px 0 16px}
+.bar div{height:100%;width:0;background:var(--g2);transition:width .3s;border-radius:8px}
+.steps div{padding:9px 12px;border-radius:12px;color:var(--mu);margin-bottom:6px;font-size:14px}
+.steps div.on{background:var(--c);color:var(--tx);border:1px solid var(--l)}
+.steps div.ok{color:#7ee0a5}
+.dev{height:58vh;border:1px solid var(--l);border-radius:22px;overflow:hidden;background:#fff;margin:10px 0}
+.dev iframe{width:100%;height:100%;border:0}
+.row{display:flex;gap:8px;margin-top:10px}.row>*{flex:1}
+.res img,.res video{width:100%;border-radius:18px;margin:10px 0;background:#111}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.it{background:var(--c);border:1px solid var(--l);border-radius:16px;padding:8px;overflow:hidden}
+.it img,.it video{width:100%;border-radius:10px;display:block}
+.it small{display:block;color:var(--mu);font-size:11px;margin:6px 0}
+.it .row button{padding:12px 6px;min-height:48px;font-size:14px;border-radius:14px}
+h3{margin:18px 0 8px;font-size:17px}
+nav{display:flex;margin:0 12px calc(10px + env(safe-area-inset-bottom));background:rgba(14,13,11,.92);border:1px solid var(--l);border-radius:24px;padding:6px;backdrop-filter:blur(14px)}
+nav button{flex:1;background:none;border:0;border-radius:20px;padding:12px 2px;min-height:68px;color:var(--mu);font-size:14px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer}
+nav button i{font-style:normal;font-size:26px}
+nav button.on{background:var(--g);color:#1a1305}
+#chip{position:fixed;top:calc(10px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:9;background:var(--g);color:#1a1305;border-radius:22px;padding:10px 20px;font-size:15px;font-weight:900;box-shadow:0 6px 20px #0008;white-space:nowrap}
+.ib{width:56px;height:56px;border-radius:50%;background:var(--c);border:1px solid var(--l);font-size:24px;cursor:pointer;flex:none}
+.ib.rec{background:#dc2626;animation:pl 1s infinite}@keyframes pl{50%{opacity:.5}}
+.tb{display:flex;gap:8px}.fl{font-size:12px;color:var(--mu);padding:4px 2px}
+.inp{width:100%;background:rgba(0,0,0,.35);border:1px solid var(--l);border-radius:14px;padding:14px;color:var(--tx);font:inherit;font-size:16px}
+#toast{position:fixed;left:12px;right:12px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:99;background:#1b1810;border:1px solid var(--l);border-radius:16px;padding:14px 16px;font-size:15px;line-height:1.6;box-shadow:0 10px 30px #000a;white-space:pre-wrap}
+.warn{background:rgba(220,38,38,.12);border:1px solid #dc262666;border-radius:14px;padding:12px;font-size:14px;margin-bottom:12px;line-height:1.6;white-space:pre-wrap;cursor:pointer}
+.empty{color:var(--mu);font-size:13px}
+</style>
+</head>
+<body>
+<div id="toast" class="hide"></div>
+<div id="chip" class="hide"></div>
+<div id="app"><main>
+
+<section class="pg on" id="p-build">
+<div class="logo"><b>Z</b>استوديو زياد</div>
+<div id="warn" class="warn hide"></div>
+<div id="b-in">
+<h1>إيه التطبيق اللي <span>نبنيه النهاردة؟</span></h1>
+<p class="sub">وصّف فكرتك وأنا أبنيهالك وأعرضهالك جاهزة.</p>
+<div class="box"><textarea id="bt" placeholder="عايز تطبيق متجر ملابس..."></textarea>
+<div class="fl" id="fl-build"></div><div class="bx"><div class="tb"><button class="ib" id="at-build">📎</button><button class="ib" id="mc-build">🎤</button></div><button class="btn" id="bgo">ابني ✨</button></div></div>
+<div class="chips" id="ch"></div>
+</div>
+<div id="b-run" class="hide">
+<div class="pct" id="bp">0%</div><div class="bar"><div id="bb"></div></div>
+<div class="steps" id="bs"><div>بيحلل الوصف...</div><div>بيصمم الواجهة...</div><div>بيكتب الكود...</div><div>بيجهز التطبيق...</div></div>
+<p class="sub" style="text-align:center">تقدر تروح لأي تبويب تاني، البناء مكمّل في الخلفية.</p>
+</div>
+<div id="b-done" class="hide">
+<div class="logo" style="margin-bottom:6px" id="bn"></div>
+<div class="dev"><iframe id="pv" sandbox="allow-scripts allow-forms allow-modals"></iframe></div>
+<div class="box"><textarea id="et" style="min-height:56px" placeholder="عايز تعدل إيه؟ مثلاً: خلي اللون أحمر"></textarea>
+<div class="bx"><div class="tb"><button class="ib" id="mc-e">🎤</button></div><button class="btn" id="ego">عدّل</button></div></div>
+<div class="row"><button class="btn g" id="dh">⬇️ ملف التطبيق</button><button class="btn" id="dz">🐙 GitHub + APK</button></div><div class="row"><button class="btn g" id="di">📲 تثبيت</button><button class="btn g" id="nb">+ جديد</button></div>
+</div>
+</section>
+
+<section class="pg" id="p-vid">
+<div class="logo"><b>▶</b>فيديو</div>
+<h1>اعمل <span>فيديو</span></h1>
+<p class="sub">ارفع أي عدد فيديوهات وصور (حتى 100 وأكتر)، واكتب أو قول عايز إيه، والذكاء الاصطناعي يرتّبهم ويقص ويضبط. ولو ما رفعتش حاجة هيرسم مشاهد من عنده.</p>
+<div class="box"><textarea id="vt" placeholder="فيديو عن رحلة في الصحراء وقت الغروب..."></textarea>
+<div class="fl" id="fl-vid"></div><div class="bx"><div class="tb"><button class="ib" id="at-vid">📎</button><button class="ib" id="mc-vid">🎤</button></div><button class="btn" id="vgo">اعمل الفيديو 🎬</button></div></div><p class="sub" id="vl" style="margin-top:10px"></p>
+<div class="pct hide" id="vp" style="margin-top:14px">0%</div><div class="bar hide" id="vbw"><div id="vb"></div></div>
+<div class="res" id="vr"></div>
+</section>
+
+<section class="pg" id="p-img">
+<div class="logo"><b>◐</b>صورة</div>
+<h1>اعمل <span>صورة</span></h1>
+<p class="sub">اكتب وصف وهيرسمه، أو ارفع صور وحشة وهيحسّنها (ألوان وإضاءة ووضوح).</p>
+<div class="box"><textarea id="it" placeholder="قطة فضائية بتشرب شاي على القمر..."></textarea>
+<div class="fl" id="fl-img"></div><div class="bx"><div class="tb"><button class="ib" id="at-img">📎</button><button class="ib" id="mc-img">🎤</button></div><button class="btn" id="igo">اعمل الصورة 🎨</button></div></div><p class="sub" id="il" style="margin-top:10px"></p>
+<div class="res" id="ir"></div>
+</section>
+
+<section class="pg" id="p-set">
+<div class="logo"><b>⚙</b>الإعدادات</div>
+<h1>كل <span>شغلك</span> هنا</h1>
+<div class="box" style="margin:12px 0"><b>🔑 مفتاح الذكاء الاصطناعي</b>
+<p class="sub" style="margin:6px 0 10px;font-size:13px">الخدمة المجانية بقت محتاجة مفتاح. سجّل مجاناً في enter.pollinations.ai وانسخ المفتاح (sk_...) وحطه هنا. بيتخزن على تليفونك بس.</p>
+<input id="k-key" type="password" class="inp" placeholder="sk_..."><input id="k-mod" type="text" class="inp" style="margin-top:8px" placeholder="اسم النموذج (اختياري)">
+<div class="row"><button class="btn" id="k-save">حفظ واختبار</button><a class="btn g" href="https://enter.pollinations.ai" target="_blank" rel="noopener" style="text-decoration:none;text-align:center;display:grid;place-items:center">افتح الموقع</a></div><p class="sub" id="k-st" style="margin-top:8px"></p></div>
+<div class="row" style="margin:12px 0"><button class="btn" id="inst">📲 تثبيت على التليفون</button></div>
+<h3>🎬 فيديوهاتي</h3><div class="grid" id="s-v"></div>
+<h3>🖼️ صوري</h3><div class="grid" id="s-i"></div>
+<h3>📱 تطبيقاتي</h3><div class="grid" id="s-a"></div>
+</section>
+</main>
+<nav id="nav">
+<button data-p="build" class="on"><i>✨</i>بناء</button>
+<button data-p="vid"><i>🎬</i>فيديو</button>
+<button data-p="img"><i>🖼️</i>صورة</button>
+<button data-p="set"><i>⚙️</i>إعدادات</button>
+</nav></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+// ---------- storage (IndexedDB) ----------
+const DB=new Promise((ok,no)=>{try{const q=indexedDB.open('ziad2',1);q.onupgradeneeded=()=>q.result.createObjectStore('i',{keyPath:'id'});q.onsuccess=()=>ok(q.result);q.onerror=()=>no()}catch(e){no()}});
+const put=async o=>{try{const d=await DB;return new Promise(r=>{const t=d.transaction('i','readwrite');t.objectStore('i').put(o);t.oncomplete=r;t.onerror=r})}catch(e){}};
+const all=async()=>{try{const d=await DB;return new Promise(r=>{const q=d.transaction('i').objectStore('i').getAll();q.onsuccess=()=>r(q.result.sort((a,b)=>b.id-a.id));q.onerror=()=>r([])})}catch(e){return[]}};
+const rm=async id=>{try{const d=await DB;return new Promise(r=>{const t=d.transaction('i','readwrite');t.objectStore('i').delete(id);t.oncomplete=r})}catch(e){}};
+const when=()=>new Date().toLocaleString('ar-EG',{dateStyle:'medium',timeStyle:'medium'});
+
+// ---------- helpers ----------
+async function save(blob,name){const f=new File([blob],name,{type:blob.type});
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+let tt=null;
+function toast(m,ms){const t=$('#toast');t.textContent=m;t.classList.remove('hide');clearTimeout(tt);tt=setTimeout(()=>t.classList.add('hide'),ms||Math.max(5000,m.length*80));t.onclick=()=>t.classList.add('hide')}
+const KEY=()=>LS.get('zkey')||'',MODEL=()=>LS.get('zmodel')||'openai/gpt-5.4-mini,openai/gpt-5.4-nano';
+const why=e=>{if(e===0)return 'مفيش ملفات صالحة';const m=String(e&&e.message||e);if(/401|403/.test(m))return 'المفتاح غلط أو مش مفعّل';if(/402/.test(m))return 'رصيد المفتاح خلص';if(/429/.test(m))return 'الخدمة مشغولة، جرب بعد شوية';if(e&&e.name==='AbortError')return 'الطلب أخد وقت طويل';if(/Failed to fetch|NetworkError|Load failed/i.test(m))return 'مفيش اتصال بالخدمة (النت، أو الصفحة مفتوحة من معاينة بتمنع الاتصال، أو محتاج مفتاح)';return m};
+async function ai(messages,sys,ms=100000){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms),k=KEY();
+ try{const url=k?'https://gen.pollinations.ai/v1/chat/completions':'https://text.pollinations.ai/openai',h={'Content-Type':'application/json'};if(k)h.Authorization='Bearer '+k;
+ const r=await fetch(url,{method:'POST',headers:h,signal:c.signal,body:JSON.stringify({model:k?MODEL():'openai',messages:[{role:'system',content:sys},...messages]})});
+ if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();return j.choices[0].message.content}finally{clearTimeout(t)}}
+const imgUrl=(p,w=1024,h=1024)=>{const k=KEY(),q=`?width=${w}&height=${h}&nologo=true&seed=${Math.random()*1e6|0}`,e=encodeURIComponent(p.slice(0,600));return k?'https://gen.pollinations.ai/image/'+e+q+'&key='+encodeURIComponent(k):'https://image.pollinations.ai/prompt/'+e+q+'&enhance=true'};
+async function imgBlob(p,w,h){const r=await fetch(imgUrl(p,w,h));if(!r.ok)throw new Error('HTTP '+r.status);const b=await r.blob();if(!/^image/.test(b.type))throw new Error('الخدمة ما رجعتش صورة');return b}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// ---------- nav ----------
+function go(p){$$('nav button').forEach(x=>x.classList.toggle('on',x.dataset.p===p));$$('.pg').forEach(x=>x.classList.toggle('on',x.id==='p-'+p));
+ if(p==='set')drawSet();chip()}
+$('#nav').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.p)};
+const cur=()=>$('nav .on').dataset.p;
+const jobs={build:null,vid:null};
+function chip(){const c=$('#chip'),parts=[];
+ if(jobs.build&&cur()!=='build')parts.push('🛠️ البناء '+jobs.build+'%');
+ if(jobs.vid!=null&&cur()!=='vid')parts.push('🎬 الفيديو '+jobs.vid+'%');
+ c.textContent=parts.join('  •  ');c.classList.toggle('hide',!parts.length)}
+
+// ---------- BUILD ----------
+const SUG=['متجر ملابس','تطبيق مهام يومية','منيو مطعم','لعبة ذاكرة','حاسبة مصاريف'];
+$('#ch').innerHTML=SUG.map(s=>`<button>${s}</button>`).join('');
+$('#ch').onclick=e=>{if(e.target.tagName==='BUTTON'){$('#bt').value='عايز تطبيق '+e.target.textContent;$('#bt').focus()}};
+const BSYS='You are an elite front-end engineer. Output ONLY one complete self-contained HTML file (no markdown fences, no explanation). Mobile-first, modern premium dark UI with luxury black background with champagne-gold accents, elegant and refined unless the user asks otherwise, fully working JavaScript, realistic sample content, no external dependencies except Google Fonts. Use the same language as the user (Egyptian Arabic => lang="ar" dir="rtl", font Cairo). Keep it under 600 lines.';
+const clean=s=>s.replace(/^[\s\S]*?(?=<!doctype|<html)/i,'').replace(/```\s*$/,'').trim();
+let app=null,timer=null;
+function showB(s){['in','run','done'].forEach(k=>$('#b-'+k).classList.toggle('hide',k!==s))}
+function setP(p){p=Math.min(100,Math.round(p));jobs.build=p;$('#bp').textContent=p+'%';$('#bb').style.width=p+'%';
+ const k=p<15?0:p<40?1:p<85?2:3;$$('#bs div').forEach((d,i)=>d.className=p>=100||i<k?'ok':i===k?'on':'');chip()}
+async function runBuild(desc,edit,imgs){
+ LS.set('zjob',JSON.stringify({desc,edit:!!edit,id:app&&app.id}));
+ showB('run');let p=0;setP(0);clearInterval(timer);timer=setInterval(()=>{p+=(94-p)*.035;setP(p)},400);
+ try{const msgs=edit?[{role:'user',content:'Current app HTML:\n'+app.data+'\n\nApply this change and return the complete updated HTML:\n'+edit}]:[{role:'user',content:'Build this app: '+desc}];
+  const html=clean(await ai(msgs,BSYS));if(!/<html|<!doctype/i.test(html))throw new Error('bad');
+  if(!app)app={id:Date.now(),type:'app',name:desc.slice(0,30),t:when(),data:html,imgs:imgs||[]};else{app.data=html;app.t=when()}
+  await put(app);clearInterval(timer);setP(100);jobs.build=null;chip();LS.del('zjob');
+  setTimeout(()=>{$('#bn').textContent='✅ '+app.name;$('#pv').srcdoc=full(app);showB('done')},350);
+ }catch(e){clearInterval(timer);jobs.build=null;chip();LS.del('zjob');toast('البناء فشل: '+why(e));showB(app?'done':'in')}}
+const full=a=>a.data.replace(/IMG_(\d)\b/g,(m,n)=>(a.imgs||[])[n-1]||m);
+async function small(f,w=480){const b=await createImageBitmap(f),r=Math.min(1,w/b.width),c=document.createElement('canvas');c.width=Math.round(b.width*r);c.height=Math.round(b.height*r);c.getContext('2d').drawImage(b,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.72)}
+$('#bgo').onclick=async()=>{const t=$('#bt').value.trim();if(!t&&!F.build.length)return $('#bt').focus();
+ const tx=[],im=[],other=[];for(const f of F.build){if(f.type.startsWith('image')){if(im.length<6)im.push(await small(f))}else if(/text|json|csv|html|xml/.test(f.type)||/\.(txt|md|json|csv|html|js|css)$/i.test(f.name))tx.push('[ملف: '+f.name+']\n'+(await f.text()).slice(0,6000));else other.push(f.name)}
+ let d=t||'تطبيق مبني على الملفات المرفقة';if(tx.length)d+='\n\n'+tx.join('\n\n');if(im.length)d+='\n\nProvided images are available as the placeholders '+im.map((_,i)=>'IMG_'+(i+1)).join(', ')+' — use them as <img src="IMG_1"> (exact text) where suitable.';if(other.length)d+='\n\nOther attached files (names only): '+other.join(', ');
+ F.build=[];lab('build');app=null;runBuild(d,undefined,im)};
+$('#ego').onclick=()=>{const t=$('#et').value.trim();if(!t||!app)return;$('#et').value='';runBuild(app.name,t)};
+$('#nb').onclick=()=>{app=null;$('#bt').value='';showB('in')};
+const crcT=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc=u=>{let c=~0;for(const b of u)c=crcT[(c^b)&255]^(c>>>8);return ~c>>>0};
+function zip(files){const E=new TextEncoder(),parts=[],cd=[];let off=0,cs=0;
+ for(const [n,x] of files){const nm=E.encode(n),d=typeof x==='string'?E.encode(x):x,c=crc(d);
+  const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x800,true);h.setUint32(14,c,true);h.setUint32(18,d.length,true);h.setUint32(22,d.length,true);h.setUint16(26,nm.length,true);parts.push(h,nm,d);
+  const g=new DataView(new ArrayBuffer(46));g.setUint32(0,0x02014b50,true);g.setUint16(4,20,true);g.setUint16(6,20,true);g.setUint16(8,0x800,true);g.setUint32(16,c,true);g.setUint32(20,d.length,true);g.setUint32(24,d.length,true);g.setUint16(28,nm.length,true);g.setUint32(42,off,true);cd.push(g,nm);cs+=46+nm.length;off+=30+nm.length+d.length}
+ const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+ return new Blob([...parts,...cd,e],{type:'application/zip'})}
+async function icon(n){const c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d');x.fillStyle='#08080a';x.fillRect(0,0,n,n);const g=x.createLinearGradient(0,0,n,n);g.addColorStop(0,'#F6E7B4');g.addColorStop(1,'#A67C2E');x.strokeStyle=g;x.lineWidth=n*.08;x.lineCap=x.lineJoin='round';x.beginPath();x.moveTo(n*.3,n*.3);x.lineTo(n*.7,n*.3);x.lineTo(n*.3,n*.7);x.lineTo(n*.7,n*.7);x.stroke();return new Uint8Array(await(await new Promise(r=>c.toBlob(r,'image/png'))).arrayBuffer())}
+async function pack(a){const nm=a.name,man=JSON.stringify({name:nm,short_name:nm.slice(0,12),start_url:'./index.html',scope:'./',display:'standalone',background_color:'#08080a',theme_color:'#D4AF37',icons:[{src:'icon-192.png',sizes:'192x192',type:'image/png',purpose:'any maskable'},{src:'icon-512.png',sizes:'512x512',type:'image/png',purpose:'any maskable'}]},null,2);
+ const inj='<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#D4AF37"><link rel="icon" href="icon-192.png"><script>if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})<\/script>';
+ const h0=full(a),h=/<\/head>/i.test(h0)?h0.replace(/<\/head>/i,inj+'</head>'):inj+h0;
+ const sw="const C='app-v1';self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(['./','index.html'])))});self.addEventListener('fetch',e=>e.respondWith(fetch(e.request).then(r=>{const k=r.clone();caches.open(C).then(c=>c.put(e.request,k));return r}).catch(()=>caches.match(e.request))));";
+ return[['index.html',h],['manifest.json',man],['sw.js',sw],['icon-192.png',await icon(192)],['icon-512.png',await icon(512)]]}
+const PAGES=['name: Deploy site','on:','  push:','    branches: [main]','  workflow_dispatch:','permissions:','  contents: read','  pages: write','  id-token: write','jobs:','  deploy:','    runs-on: ubuntu-latest','    environment:','      name: github-pages','    steps:','      - uses: actions/checkout@v4','      - uses: actions/configure-pages@v5','        with:','          enablement: true','      - uses: actions/upload-pages-artifact@v3','        with:','          path: .','      - uses: actions/deploy-pages@v4'].join('\n');
+const APK=['name: Build APK','on:','  workflow_dispatch:','jobs:','  apk:','    runs-on: ubuntu-latest','    steps:','      - uses: actions/checkout@v4','      - uses: actions/setup-node@v4','        with:','          node-version: 20','      - uses: actions/setup-java@v4','        with:','          distribution: temurin','          java-version: 21','      - name: Build Android debug APK','        run: |','          mkdir -p www && cp index.html manifest.json sw.js icon-192.png icon-512.png www/','          npm init -y','          npm i @capacitor/core @capacitor/cli @capacitor/android','          npx cap init App com.ziad.app --web-dir www','          npx cap add android','          npx cap sync android','          cd android && chmod +x gradlew && ./gradlew assembleDebug','      - uses: actions/upload-artifact@v4','        with:','          name: app-apk','          path: android/app/build/outputs/apk/debug/app-debug.apk'].join('\n');
+const README='خطوات النشر:\n1) اعمل مستودع جديد على GitHub وارفع كل محتويات الـ ZIP ده (ومعاه مجلد .github).\n2) الموقع هيتبني وينزل لوحده على GitHub Pages (تبويب Actions).\n3) ملف APK: من تبويب Actions اختار "Build APK" ثم Run workflow، وبعد ما يخلص نزّل app-apk من Artifacts.\n4) لجوجل بلاي محتاج توقيع (release) وحساب مطور؛ وللتثبيت المباشر على تليفونك ملف الـ debug كفاية.\n5) للتثبيت كتطبيق من غير APK: افتح رابط الموقع في Chrome ثم القايمة ثم تثبيت التطبيق.\n';
+$('#dh').onclick=async()=>{if(!app)return;const f=(await pack(app))[0];save(new Blob([f[1]],{type:'text/html'}),'index.html')};
+$('#dz').onclick=async()=>{if(!app)return;const f=await pack(app);f.push(['.github/workflows/pages.yml',PAGES],['.github/workflows/apk.yml',APK],['README.txt',README]);save(zip(f),'app-github.zip')};
+$('#di').onclick=()=>toast('التثبيت:\n1) نزّل ملف GitHub + APK وارفعه على GitHub (التعليمات جوه README).\n2) بعد ما الموقع يشتغل افتح رابطه في Chrome ← القايمة ← تثبيت التطبيق.\n3) ولو عايز APK: Actions ← Build APK ← Run workflow ← نزّل app-apk.');
+
+// ---------- attachments + mic ----------
+const F={build:[],vid:[],img:[]};
+function lab(k){const l=F[k];$('#fl-'+k).textContent=l.length?'📎 '+l.length+' ملف: '+l.slice(0,3).map(f=>f.name).join('، ')+(l.length>3?' ...':''):''}
+function wire(k,acc){const i=document.createElement('input');i.type='file';i.multiple=true;i.accept=acc;i.style.cssText='position:fixed;left:-9999px;top:0;opacity:0;width:1px;height:1px';document.body.appendChild(i);
+ $('#at-'+k).onclick=()=>i.click();i.onchange=()=>{F[k].push(...i.files);i.value='';lab(k)}}
+wire('build','image/*,video/*,.txt,.md,.json,.csv,.html,.js,.css');wire('vid','video/*,image/*');wire('img','image/*');
+let rc=null;
+function mic(btn,ta){btn.onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return toast('المتصفح ده مش بيدعم الصوت. استخدم Chrome على أندرويد أو Safari على آيفون.');
+ if(rc){rc.stop();return}let r;try{r=new SR()}catch(e){return toast('الصوت مش متاح هنا: '+why(e))}
+ rc=r;r.lang='ar-EG';r.interimResults=true;r.continuous=false;const base=ta.value;
+ r.onresult=e=>{ta.value=(base+' '+[...e.results].map(x=>x[0].transcript).join(' ')).trim()};
+ r.onend=()=>{rc=null;btn.classList.remove('rec')};
+ r.onerror=e=>{const m={'not-allowed':'اسمح للميكروفون من إعدادات المتصفح (الصوت بيشتغل أحسن من رابط https)','service-not-allowed':'الصوت ممنوع في الصفحة دي، افتحها في Chrome','audio-capture':'مفيش ميكروفون متوصل','network':'الصوت محتاج نت'}[e.error];if(m)toast(m)};
+ try{r.start();btn.classList.add('rec');toast('🎤 اتكلم دلوقتي...',2500)}catch(e){rc=null;toast('الميكروفون ما اشتغلش: '+why(e))}}}
+mic($('#mc-build'),$('#bt'));mic($('#mc-vid'),$('#vt'));mic($('#mc-img'),$('#it'));mic($('#mc-e'),$('#et'));
+
+// ---------- IMAGE ----------
+async function enh(f){const b=await createImageBitmap(f),r=Math.min(1,2048/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.round(b.width*r);c.height=Math.round(b.height*r);const x=c.getContext('2d');x.filter='contrast(1.12) saturate(1.2) brightness(1.06)';x.drawImage(b,0,0,c.width,c.height);return new Promise(ok=>c.toBlob(ok,'image/jpeg',.95))}
+async function showImg(bl,name,label){const u=URL.createObjectURL(bl),w=document.createElement('div');const im=new Image();im.src=u;w.appendChild(im);
+ const d=document.createElement('button');d.className='btn';d.style.width='100%';d.textContent='⬇️ تنزيل';d.onclick=()=>save(bl,'ziad-image.jpg');w.appendChild(d);$('#ir').appendChild(w);
+ await put({id:Date.now()+Math.random(),type:'img',name:label.slice(0,30),t:when(),data:bl})}
+$('#igo').onclick=async()=>{const t=$('#it').value.trim(),fs=F.img.slice(0,60);if(!t&&!fs.length)return $('#it').focus();const b=$('#igo');b.disabled=true;$('#ir').innerHTML='';
+ try{for(let i=0;i<fs.length;i++){$('#il').textContent=`بيحسّن صورة ${i+1} من ${fs.length}...`;await showImg(await enh(fs[i]),'x','محسّنة: '+fs[i].name)}
+  if(t){$('#il').textContent='بيحسّن الوصف...';let p=t;try{p=await ai([{role:'user',content:t}],'Turn the user request into one vivid, detailed English image-generation prompt (subject, lighting, composition, style, ultra detailed, sharp, 8k). Output only the prompt.',25000)}catch(e){}
+   $('#il').textContent='بيرسم...';await showImg(await imgBlob(p,1024,1024),'x',t)}
+  F.img=[];lab('img');$('#il').textContent='✅ اتحفظت في الإعدادات'}
+ catch(e){$('#il').textContent='';toast('فشل: '+why(e))}b.disabled=false};
+
+// ---------- VIDEO ----------
+function vp(p){p=Math.round(p);jobs.vid=p;$('#vp').textContent=p+'%';$('#vb').style.width=p+'%';chip()}
+const once=(el,ev,ms)=>new Promise(r=>{const t=setTimeout(r,ms),h=()=>{clearTimeout(t);r()};el.addEventListener(ev,h,{once:true})});
+async function meta(f){if(!f.type.startsWith('video'))return 0;const v=document.createElement('video'),u=URL.createObjectURL(f);v.preload='metadata';v.src=u;await once(v,'loadedmetadata',5000);URL.revokeObjectURL(u);return isFinite(v.duration)?v.duration:0}
+$('#vgo').onclick=async()=>{const t=$('#vt').value.trim(),fs=F.vid.slice();if(!t&&!fs.length)return $('#vt').focus();
+ if(!window.MediaRecorder)return toast('المتصفح مش بيدعم تسجيل الفيديو، استخدم Chrome.');
+ const b=$('#vgo');b.disabled=true;$('#vr').innerHTML='';$('#vp').classList.remove('hide');$('#vbw').classList.remove('hide');vp(0);
+ try{let clips=[];
+  if(fs.length){$('#vl').textContent='بيقرا الملفات...';const durs=[];for(let i=0;i<fs.length;i+=8)durs.push(...await Promise.all(fs.slice(i,i+8).map(meta)));
+   const list=fs.map((f,i)=>`${i}|${f.type.startsWith('video')?'video':'image'}|${durs[i].toFixed(1)}|${f.name}`).slice(0,300).join('\n');
+   $('#vl').textContent='المونتير الذكي بيرتّب ويقص...';let plan=null;
+   try{const raw=await ai([{role:'user',content:'Instruction: '+(t||'اعمل فيديو منسق من الملفات')+'\n\nMedia (index|type|duration_s|name):\n'+list}],'You are a professional video editor. Return ONLY a JSON array of clips in final order: {"i":index,"start":seconds (videos only),"dur":seconds,"caption":"optional, user language, max 6 words"}. You may reorder, trim and drop clips if the user asks. Default: keep all, images 2.5s, videos up to 4s, total at most 120s unless the user asks for longer. No markdown.',50000);plan=JSON.parse(raw.match(/\[[\s\S]*\]/)[0])}catch(e){}
+   if(!Array.isArray(plan)||!plan.length)plan=fs.map((f,i)=>({i}));
+   for(const c of plan){const f=fs[c.i];if(!f)continue;const isV=f.type.startsWith('video'),D=durs[c.i]||0;let st=isV?Math.max(0,Math.min(+c.start||0,Math.max(0,D-.5))):0,d=+c.dur||(isV?Math.min(D||4,4):2.5);if(isV&&D)d=Math.min(d,D-st);if(d<.4)d=.4;clips.push({f,start:st,dur:d,cap:(c.caption||'').slice(0,60)})}
+   const tot=clips.reduce((a,c)=>a+c.dur,0);if(tot>180){const k=180/tot;clips.forEach(c=>c.dur=Math.max(.5,c.dur*k))}}
+  else{$('#vl').textContent='بيكتب السيناريو...';let sc;try{const raw=await ai([{role:'user',content:t}],'Return ONLY a JSON array of exactly 4 objects {"prompt":"vivid English image prompt, cinematic, 16:9","caption":"short caption in the user language, max 6 words"} describing consecutive scenes of a short video for the user request. No markdown.',40000);sc=JSON.parse(raw.match(/\[[\s\S]*\]/)[0]).slice(0,4)}catch(e){sc=[0,1,2,3].map(i=>({prompt:t+', scene '+(i+1)+', cinematic',caption:''}))}
+   for(let i=0;i<sc.length;i++){$('#vl').textContent=`بيرسم مشهد ${i+1} من ${sc.length}...`;clips.push({f:new File([await imgBlob(sc[i].prompt+', cinematic lighting',1280,720)],'s.jpg',{type:'image/jpeg'}),start:0,dur:3,cap:sc[i].caption||''});vp((i+1)/sc.length*10)}}
+  if(!clips.length)throw 0;
+  $('#vl').textContent='بيركّب الفيديو... سيب الشاشة مفتوحة';
+  const cv=document.createElement('canvas');cv.width=1280;cv.height=720;const x=cv.getContext('2d'),stream=cv.captureStream(30);
+  let ac=null,dest=null;try{ac=new(window.AudioContext||window.webkitAudioContext)();await ac.resume();dest=ac.createMediaStreamDestination();dest.stream.getAudioTracks().forEach(k=>stream.addTrack(k))}catch(e){ac=null}
+  const v=document.createElement('video');v.playsInline=true;v.preload='auto';if(ac){try{ac.createMediaElementSource(v).connect(dest)}catch(e){}}
+  const mt=['video/mp4','video/webm;codecs=vp9,opus','video/webm'].find(m=>MediaRecorder.isTypeSupported(m))||'video/webm';
+  const mr=new MediaRecorder(stream,{mimeType:mt,videoBitsPerSecond:4e6}),ch=[];mr.ondataavailable=e=>e.data.size&&ch.push(e.data);
+  const fit=(el,w,h,cap,z)=>{x.fillStyle='#000';x.fillRect(0,0,1280,720);const r=Math.min(1280/w,720/h)*z,dw=w*r,dh=h*r;x.drawImage(el,(1280-dw)/2,(720-dh)/2,dw,dh);
+   if(cap){x.fillStyle='rgba(0,0,0,.5)';x.fillRect(0,590,1280,110);x.font='900 48px Cairo,Tahoma';x.textAlign='center';x.fillStyle='#FFD54A';x.fillText(cap,640,660)}};
+  const total=clips.reduce((a,c)=>a+c.dur,0);let done=0;mr.start(500);
+  for(let k=0;k<clips.length;k++){const c=clips[k];
+   try{let el,w,h,isV=c.f.type.startsWith('video');
+    if(!isV){el=await createImageBitmap(c.f);w=el.width;h=el.height}
+    else{v.src=URL.createObjectURL(c.f);v.muted=false;await once(v,'loadedmetadata',5000);v.currentTime=c.start||0;await once(v,'seeked',3000);try{await v.play()}catch(e){v.muted=true;await v.play().catch(()=>{})}el=v;w=v.videoWidth||1280;h=v.videoHeight||720}
+    const t0=performance.now(),ms=c.dur*1000;
+    await new Promise(fin=>{(function L(){const e=performance.now()-t0;if(e>=ms)return fin();fit(el,w,h,c.cap,isV?1:1+.1*e/ms);vp(10+(done+e/1000)/total*90);requestAnimationFrame(L)})()});
+    if(isV){v.pause();URL.revokeObjectURL(v.src)}else el.close&&el.close()}catch(e){}
+   done+=c.dur}
+  await new Promise(r=>{mr.onstop=r;mr.stop()});if(ac)ac.close().catch(()=>{});vp(100);
+  const ext=mt.includes('mp4')?'mp4':'webm',bl=new Blob(ch,{type:mt.split(';')[0]}),u=URL.createObjectURL(bl);
+  $('#vr').innerHTML=`<video src="${u}" controls playsinline></video>`;const d=document.createElement('button');d.className='btn';d.style.width='100%';d.textContent='⬇️ تنزيل';d.onclick=()=>save(bl,'ziad-video.'+ext);$('#vr').appendChild(d);
+  await put({id:Date.now(),type:'vid',name:(t||'فيديو').slice(0,30),t:when(),data:bl,ext});F.vid=[];lab('vid');$('#vl').textContent='✅ اتحفظ في الإعدادات'}
+ catch(e){$('#vl').textContent='';toast('الفيديو فشل: '+why(e))}
+ jobs.vid=null;chip();b.disabled=false};
+
+// ---------- AI key + check ----------
+$('#k-key').value=KEY();$('#k-mod').value=LS.get('zmodel')||'';
+async function checkAI(show){const w=$('#warn');try{await ai([{role:'user',content:'قول: تمام'}],'Reply with one short word.',20000);w.classList.add('hide');$('#k-st').textContent='✅ الاتصال شغال';if(show)toast('✅ الذكاء الاصطناعي شغال');return true}
+ catch(e){const m='⚠️ الذكاء الاصطناعي مش شغال: '+why(e)+(KEY()?'':'\nاضغط هنا وحط مفتاح مجاني من الإعدادات.');w.textContent=m;w.classList.remove('hide');$('#k-st').textContent='❌ '+why(e);if(show)toast(m);return false}}
+$('#warn').onclick=()=>go('set');
+$('#k-save').onclick=()=>{LS.set('zkey',$('#k-key').value.trim());LS.set('zmodel',$('#k-mod').value.trim());toast('بيختبر الاتصال...',2000);checkAI(true)};
+checkAI(false);
+// ---------- SETTINGS ----------
+async function drawSet(){const L=await all(),S={vid:$('#s-v'),img:$('#s-i'),app:$('#s-a')};Object.values(S).forEach(e=>e.innerHTML='');const urls=[];
+ for(const it of L){const c=document.createElement('div');c.className='it';let m='';
+  if(it.type==='img'){const u=URL.createObjectURL(it.data);m=`<img src="${u}">`}
+  if(it.type==='vid'){const u=URL.createObjectURL(it.data);m=`<video src="${u}" controls playsinline></video>`}
+  if(it.type==='app')m='<div style="font-size:34px;text-align:center;padding:14px 0">📱</div>';
+  c.innerHTML=m+`<small>${esc(it.name)}<br>${esc(it.t)}</small><div class="row"><button class="btn g">${it.type==='app'?'فتح':'تنزيل'}</button><button class="btn g">🗑️</button></div>`;
+  const [b1,b2]=c.querySelectorAll('button');
+  b1.onclick=()=>{if(it.type==='app'){app=it;$('#bn').textContent='✅ '+it.name;$('#pv').srcdoc=full(it);showB('done');go('build')}else save(it.data,'ziad-'+it.type+'-'+it.id+'.'+(it.type==='vid'?it.ext||'webm':'jpg'))};
+  let ar=false;b2.onclick=async()=>{if(!ar){ar=true;b2.textContent='تأكيد؟';setTimeout(()=>{ar=false;b2.textContent='🗑️'},3000);return}await rm(it.id);drawSet()};
+  S[it.type].appendChild(c)}
+ Object.entries(S).forEach(([k,e])=>{if(!e.children.length)e.innerHTML='<p class="empty">لسه مفيش حاجة هنا.</p>'})}
+let dp;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e});
+$('#inst').onclick=async()=>{if(dp){dp.prompt();dp=null}else toast('من Chrome: القايمة ⋮ ← تثبيت التطبيق / إضافة إلى الشاشة الرئيسية. (لازم الموقع يكون مرفوع على رابط https مثل GitHub Pages).')};
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+// resume unfinished build
+try{const j=JSON.parse(LS.get('zjob')||'null');if(j){(async()=>{if(j.edit){app=(await all()).find(a=>a.id===j.id)||null}runBuild(j.desc,j.edit||undefined)})()}}catch(e){}
+</script>
+</body>
+</html>
